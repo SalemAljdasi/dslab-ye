@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>قصص نجاح مختبر السلامة الرقمية — إصدار 2026</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --ink:#0A0E1A; --ink2:#0E1424; --panel:#111A2E; --panel2:#0D1526;
+  --blue:#1B4F9C; --blue2:#3E7BD6; --orange:#F5821F; --gold:#C9A227; --gold2:#E8C766;
+  --paper:#F2EEE3; --mut:#A9B4C8; --line:rgba(201,162,39,.28); --line2:rgba(169,180,200,.16);
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'Tajawal',system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+body.locked{overflow:hidden;height:100dvh}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+h1,h2,h3,.disp{font-family:'El Messiri','Tajawal',serif}
+.lat{font-family:'Cinzel',serif;letter-spacing:.14em}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+::selection{background:var(--orange);color:#14100a}
+
+/* ---------- COVER / PORTAL ---------- */
+#cover{position:fixed;inset:0;z-index:60;background:
+  radial-gradient(900px 560px at 50% -10%,rgba(27,79,156,.55),transparent 65%),
+  radial-gradient(700px 500px at 85% 110%,rgba(245,130,31,.14),transparent 60%),
+  linear-gradient(180deg,#0B1120,#070B14);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:28px 20px;transition:transform .7s var(--ease),opacity .7s var(--ease)}
+#cover::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
+#cover::after{content:"";position:absolute;inset:20px;border:1px solid rgba(201,162,39,.12);pointer-events:none}
+#cover.lift{transform:translateY(-102%);opacity:.4;pointer-events:none}
+.cover-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:860px}
+.logo-plate{background:var(--paper);border-radius:16px;padding:16px 30px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,39,.5)}
+.logo-plate img{display:block;width:132px;height:auto;margin:0 auto}
+.logo-name{color:#123A73;font-family:'El Messiri',serif;font-weight:700;font-size:1.28rem;margin-top:6px}
+.logo-en{color:#3E5A86;font-size:.72rem;font-weight:700}
+.cover-kicker{margin-top:26px;color:var(--gold2);font-size:.85rem;font-weight:700}
+#cover h1{font-size:clamp(2rem,6.4vw,4.1rem);line-height:1.25;margin:10px 0 6px;font-weight:700}
+#cover h1 .o{color:var(--orange)}
+.cover-vision{font-size:clamp(1.05rem,2.6vw,1.45rem);color:#D8DEEA;margin:0}
+.cover-meta{margin-top:16px;color:var(--mut);font-size:.95rem;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cover-meta b{color:var(--paper)}
+.seal-zone{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#seal{position:relative;width:148px;height:148px;border:0;background:none;padding:0;border-radius:50%}
+#seal:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
+.seal-disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#F3D98B,#C9A227 45%,#8A6D14 78%,#6E560E);
+  box-shadow:0 16px 40px rgba(0,0,0,.6),inset 0 3px 8px rgba(255,246,200,.75),inset 0 -10px 18px rgba(60,44,4,.65);
+  display:flex;align-items:center;justify-content:center;transition:transform .55s var(--ease),opacity .55s var(--ease)}
+.seal-disc::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid rgba(90,68,8,.55)}
+.seal-disc::after{content:"";position:absolute;inset:16px;border-radius:50%;border:1px dashed rgba(90,68,8,.45)}
+.seal-disc svg{width:62px;height:62px;filter:drop-shadow(0 1px 0 rgba(255,240,190,.6))}
+#seal:hover .seal-disc{transform:scale(1.045)}
+.cracks{position:absolute;inset:0;opacity:0;transition:opacity .3s ease;pointer-events:none}
+.shard{position:absolute;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;
+  border-bottom:20px solid #B8912A;opacity:0;pointer-events:none;transition:transform .6s var(--ease),opacity .6s ease}
+#seal.cracking .cracks{opacity:1}
+#seal.cracking .seal-disc{animation:shake .38s ease}
+@keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(2px,-1px) rotate(1.6deg)}55%{transform:translate(-3px,1px) rotate(-2deg)}80%{transform:translate(1px,2px) rotate(1deg)}}
+#seal.broken .seal-disc{transform:scale(.82) rotate(-7deg);opacity:0}
+#seal.broken .shard{opacity:1}
+.seal-label{color:var(--gold2);font-weight:800;font-size:1.02rem}
+.seal-sub{color:var(--mut);font-size:.88rem;margin-top:-8px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:74px 0 56px;overflow:hidden;
+  background:radial-gradient(1000px 600px at 50% -15%,rgba(27,79,156,.5),transparent 65%),
+             radial-gradient(640px 420px at 8% 105%,rgba(245,130,31,.13),transparent 60%)}
+.scanline{position:absolute;left:0;right:0;top:0;height:90px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(62,123,214,.20),rgba(232,199,102,.28),transparent);
+  transform:translateY(-120px)}
+.hero.live .scanline{animation:sweep 1.15s var(--ease) .15s 1}
+@keyframes sweep{0%{opacity:0;transform:translateY(-120px)}18%{opacity:1}100%{opacity:0;transform:translateY(760px)}}
+.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:center}
+.hero h2{font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.3;margin:8px 0 10px}
+.hero h2 .o{color:var(--orange)}
+.eyebrow{color:var(--gold2);font-weight:800;font-size:.92rem}
+.hero p.lead{color:#D8DEEA;font-size:1.14rem;line-height:1.95;margin:0;max-width:56ch}
+.slogan{margin-top:20px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);
+  border-radius:999px;padding:9px 18px;color:var(--gold2);font-weight:800;background:rgba(201,162,39,.07)}
+.shield-box{display:flex;justify-content:center}
+#shield{width:min(320px,74vw);height:auto;overflow:visible}
+#shield .piece{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.hero.live #shield .piece{opacity:1;transform:translateY(0)}
+.hero.live #shield .p2{transition-delay:.08s}.hero.live #shield .p3{transition-delay:.16s}
+.hero.live #shield .p4{transition-delay:.24s}.hero.live #shield .p5{transition-delay:.32s}
+.hero.live #shield .p6{transition-delay:.42s}
+#shield .node{opacity:0;transform:scale(.3);transform-origin:center;transform-box:fill-box;transition:opacity .5s ease,transform .5s var(--ease)}
+.hero.live #shield .node{opacity:1;transform:scale(1)}
+.hero.live #shield .n2{transition-delay:.3s}.hero.live #shield .n3{transition-delay:.38s}
+.hero.live #shield .n4{transition-delay:.46s}.hero.live #shield .n5{transition-delay:.54s}
+.hero.live #shield .n6{transition-delay:.62s}
+.year-strip{margin-top:52px;border:1px solid var(--line2);border-radius:20px;background:linear-gradient(180deg,rgba(17,26,46,.92),rgba(13,21,38,.92));
+  padding:26px 26px 20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.year-strip .ys-title{color:var(--mut);font-weight:700;font-size:.92rem;margin-bottom:14px}
+.ys-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ys .big{font-family:'El Messiri',serif;font-size:clamp(2.1rem,5vw,3.3rem);font-weight:700;line-height:1;color:var(--paper)}
+.ys .big .u{color:var(--orange);font-size:.55em}
+.ys .cap{color:var(--mut);margin-top:7px;font-size:.98rem}
+.ys-line{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line2);color:#D8DEEA;font-size:1.02rem}
+.ys-line b{color:var(--gold2)}
+.scroll-cue{margin-top:34px;text-align:center;color:var(--mut);font-size:.92rem}
+.scroll-cue .arr{display:block;font-size:1.3rem;color:var(--orange);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:72px 0 8px}
+.sec-head{margin-bottom:30px}
+.sec-head .no{color:var(--orange);font-weight:800}
+.sec-head h2{font-size:clamp(1.7rem,4.2vw,2.6rem);margin:6px 0 8px;line-height:1.35}
+.sec-head p{color:var(--mut);line-height:1.9;margin:0;max-width:72ch;font-size:1.05rem}
+.rv{opacity:1;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{transform:none}
+
+/* case files */
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.file{position:relative;text-align:right;background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line2);border-radius:18px;padding:22px 20px 18px;color:var(--paper);
+  transition:transform .5s var(--ease),border-color .5s ease,box-shadow .5s ease;width:100%}
+.file:hover{transform:translateY(-5px);border-color:var(--line);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.file.open{border-color:var(--gold);box-shadow:0 20px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(201,162,39,.35)}
+.file .tab{position:absolute;top:-11px;inset-inline-start:18px;background:var(--gold);color:#241B04;
+  font-weight:900;font-size:.78rem;border-radius:7px;padding:3px 11px}
+.file .type{color:var(--orange);font-weight:800;font-size:.92rem;margin-top:6px}
+.file .date{color:var(--mut);font-size:.9rem;margin-top:2px}
+.file h3{font-size:1.28rem;line-height:1.6;margin:12px 0 16px;min-height:3.2em}
+.file .open-hint{color:var(--gold2);font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.file .open-hint .dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.panel{margin-top:20px;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#121C33,#0C1425);display:none}
+.panel.show{display:block;animation:panelIn .55s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panel-head{padding:24px 26px 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.panel-head h3{margin:0;font-size:1.55rem;line-height:1.55}
+.panel-head .meta{color:var(--mut);font-size:.95rem}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:16px 26px 8px}
+.beat{padding:6px 18px 14px;border-inline-start:1px dashed var(--line2)}
+.beat:first-child{border-inline-start:0;padding-inline-start:0}
+.beat .b-no{color:var(--orange);font-weight:900;font-size:.85rem}
+.beat h4{margin:4px 0 8px;font-size:1.12rem;font-family:'El Messiri',serif}
+.beat p{color:#D8DEEA;line-height:1.95;margin:0;font-size:1rem}
+.signal{margin:14px 26px 6px;border-top:1px dashed var(--line2);padding-top:16px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.signal .bars{display:flex;align-items:flex-end;gap:4px;height:34px;direction:ltr}
+.signal .bars i{width:9px;border-radius:3px;background:linear-gradient(180deg,var(--gold2),var(--orange));
+  transform:scaleY(.12);transform-origin:bottom;transition:transform .55s var(--ease)}
+.signal .bars i:nth-child(1){height:9px}.signal .bars i:nth-child(2){height:15px}
+.signal .bars i:nth-child(3){height:21px}.signal .bars i:nth-child(4){height:28px}
+.signal .bars i:nth-child(5){height:34px}
+.panel.show .signal .bars i{transform:scaleY(1)}
+.panel.show .signal .bars i:nth-child(2){transition-delay:.07s}
+.panel.show .signal .bars i:nth-child(3){transition-delay:.14s}
+.panel.show .signal .bars i:nth-child(4){transition-delay:.21s}
+.panel.show .signal .bars i:nth-child(5){transition-delay:.28s}
+.signal .s-txt{font-weight:900;color:var(--gold2)}
+.record{margin:8px 26px 24px;color:var(--mut);font-size:.97rem;background:rgba(201,162,39,.07);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 16px;line-height:1.85}
+.record b{color:var(--paper)}
+
+/* timeline */
+.tl{position:relative;margin-top:10px;padding-inline-start:44px}
+.tl-track{position:absolute;inset-inline-start:15px;top:6px;bottom:6px;width:3px;border-radius:3px;background:rgba(169,180,200,.18)}
+.tl-fill{position:absolute;inset:0;border-radius:3px;background:linear-gradient(180deg,var(--gold2),var(--orange));
+  transform:scaleY(0);transform-origin:top}
+.chapter{position:relative;margin-bottom:22px;background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line2);border-radius:18px;padding:24px 26px}
+.chapter::before{content:"";position:absolute;inset-inline-start:-38px;top:30px;width:15px;height:15px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--gold);z-index:2}
+.chapter .when{color:var(--orange);font-weight:900}
+.chapter h3{margin:5px 0 8px;font-size:1.5rem}
+.chapter p{color:#D8DEEA;line-height:1.95;margin:0;max-width:78ch}
+.stamps{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stamp{border:1.5px solid var(--gold);color:var(--gold2);border-radius:12px;padding:9px 16px;text-align:center;
+  background:rgba(201,162,39,.06);transform:rotate(-1.2deg)}
+.stamp:nth-child(2){transform:rotate(1deg)}
+.stamp .v{font-family:'El Messiri',serif;font-size:1.5rem;font-weight:700;line-height:1.1;color:var(--paper)}
+.stamp .k{font-size:.85rem;color:var(--mut)}
+
+/* observatory */
+.obs-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line2);
+  border-radius:20px;padding:26px}
+.card h3{margin:0 0 6px;font-size:1.4rem}
+.card .sub{color:var(--mut);line-height:1.85;margin:0 0 18px}
+.bar-row{margin-bottom:16px}
+.bar-row .br-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:7px}
+.bar-row .name{font-weight:800}
+.bar-row .val{color:var(--gold2);font-weight:900}
+.bar-row .val small{color:var(--mut);font-weight:600}
+.track{height:14px;border-radius:8px;background:rgba(169,180,200,.14);overflow:hidden;position:relative}
+.fill{position:absolute;inset:0;border-radius:8px;transform:scaleX(0);transform-origin:right;
+  transition:transform .65s var(--ease);background:linear-gradient(90deg,var(--orange),var(--gold2))}
+.fill.blue{background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.in .fill{transform:scaleX(var(--w))}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:7px 15px;color:#D8DEEA;font-size:.95rem;background:rgba(169,180,200,.05)}
+.note{color:var(--mut);line-height:1.9;font-size:.96rem;margin-top:16px;border-top:1px dashed var(--line2);padding-top:14px}
+.bene{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.bene .b{border:1px solid var(--line2);border-radius:16px;padding:18px 16px;background:rgba(169,180,200,.04)}
+.bene .b .t{font-weight:900;color:var(--orange);margin-bottom:10px}
+.bene .b .r{display:flex;justify-content:space-between;color:#D8DEEA;padding:5px 0;border-top:1px dashed rgba(169,180,200,.14)}
+.bene .b .r:first-of-type{border-top:0}
+.bene .b .r b{color:var(--paper)}
+.stack{display:flex;height:26px;border-radius:10px;overflow:hidden;direction:rtl;margin-top:6px}
+.stack i{display:block;height:100%;transform:scaleX(0);transform-origin:right;transition:transform .65s var(--ease)}
+.in .stack i{transform:scaleX(1)}
+.stack .s1{background:var(--blue2)}.stack .s2{background:var(--orange)}.stack .s3{background:var(--gold)}
+.stack-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:#D8DEEA;font-size:.96rem}
+.stack-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:7px;vertical-align:-1px}
+.internal{margin-top:18px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(120deg,rgba(27,79,156,.35),rgba(201,162,39,.08))}
+.internal .big{font-family:'El Messiri',serif;font-size:3.4rem;font-weight:700;line-height:1;color:var(--gold2)}
+.internal p{margin:0;color:#D8DEEA;line-height:1.95;max-width:62ch}
+.internal b{color:var(--paper)}
+
+/* services */
+.svc-main{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
+.svc{border-radius:20px;padding:28px 24px;border:1px solid var(--line2);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.svc::after{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--blue2),var(--orange),var(--gold2))}
+.svc .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:rgba(27,79,156,.4);border:1px solid var(--line2);margin-bottom:16px}
+.svc .ic svg{width:30px;height:30px}
+.svc h3{margin:0 0 8px;font-size:1.45rem}
+.svc p{color:var(--mut);line-height:1.9;margin:0}
+.registry{border:1px solid var(--line2);border-radius:20px;padding:26px;background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.registry h3{margin:0 0 16px;font-size:1.35rem}
+.reg-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 34px;counter-reset:reg}
+.reg-list li{counter-increment:reg;display:flex;gap:14px;align-items:baseline;padding:12px 2px;
+  border-top:1px dashed rgba(169,180,200,.16);color:#D8DEEA;line-height:1.85}
+.reg-list li::before{content:counter(reg,decimal-leading-zero);font-family:'Cinzel',serif;color:var(--gold2);
+  font-weight:700;font-size:.9rem;flex:none}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{border:1px solid var(--line2);border-radius:20px;padding:28px 24px;position:relative;
+  background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.quote .mark{font-family:'El Messiri',serif;font-size:3rem;line-height:.6;color:var(--orange);display:block;margin-bottom:14px}
+.quote blockquote{margin:0;color:#E7EBF3;line-height:2.05;font-size:1.04rem}
+.quote .who{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line2);color:var(--gold2);font-weight:900}
+
+/* archive */
+.tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.tab-btn{border:1px solid var(--line2);background:rgba(169,180,200,.05);color:var(--paper);
+  border-radius:999px;padding:11px 26px;font-weight:900;font-size:1.02rem;transition:all .4s ease}
+.tab-btn[aria-selected="true"]{background:var(--gold);color:#241B04;border-color:var(--gold)}
+.tab-panel{display:none;border:1px solid var(--line2);border-radius:20px;padding:30px;
+  background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.tab-panel.show{display:block;animation:panelIn .5s var(--ease)}
+.tab-panel h3{margin:0 0 10px;font-size:1.6rem}
+.tab-panel p{color:#D8DEEA;line-height:2;margin:0;max-width:76ch}
+.print-btn{margin-top:22px;background:var(--orange);color:#1D1204;border:0;border-radius:999px;
+  padding:13px 30px;font-weight:900;font-size:1.02rem;transition:transform .4s var(--ease)}
+.print-btn:hover{transform:translateY(-2px)}
+.soon{text-align:center;padding:26px 0 14px}
+.soon .big{font-family:'El Messiri',serif;font-size:2.6rem;color:var(--gold2)}
+.soon p{color:var(--mut)}
+
+footer{margin-top:84px;border-top:1px solid var(--line2);padding:44px 0 54px;text-align:center;
+  background:radial-gradient(800px 340px at 50% 120%,rgba(27,79,156,.4),transparent 65%)}
+footer .f-slogan{font-family:'El Messiri',serif;font-size:1.7rem;color:var(--gold2)}
+footer p{color:var(--mut);line-height:2;margin:10px auto 0;max-width:70ch}
+footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .shield-box{order:-1}
+  .files,.quotes,.svc-main{grid-template-columns:1fr 1fr}
+  .obs-grid{grid-template-columns:1fr}
+  .beats{grid-template-columns:1fr}
+  .beat{border-inline-start:0;border-top:1px dashed var(--line2);padding:14px 0}
+  .beat:first-child{border-top:0}
+  .file h3{min-height:0}
+}
+@media (max-width:620px){
+  section{padding:54px 0 4px}
+  .ys-grid{grid-template-columns:1fr 1fr}
+  .files,.quotes,.svc-main,.bene,.reg-list{grid-template-columns:1fr}
+  .tl{padding-inline-start:34px}
+  .chapter{padding:20px}
+  .chapter::before{inset-inline-start:-28px}
+  .card,.registry,.tab-panel{padding:22px 18px}
+  .panel-head,.beats{padding-inline:18px}
+  .signal,.record{margin-inline:18px}
+  #seal{width:128px;height:128px}
+  .logo-plate img{width:112px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  #cover,.scroll-cue,.print-btn,.tabs{display:none!important}
+  body{background:#fff;color:#111}
+  .rv{opacity:1;transform:none}
+  .panel{display:block!important}
+  section{padding:26px 0 0}
+}
+</style>
+<noscript><style>#cover{display:none}.rv{opacity:1;transform:none}.panel{display:block}.fill,.stack i{transform:none}</style></noscript>
+</head>
+<body>
+
+<!-- ======= COVER ======= -->
+<div id="cover" role="dialog" aria-label="غلاف بوابة قصص النجاح">
+  <div class="cover-in">
+    <div class="logo-plate"><img src="assets/logo-mark.png" alt="شعار مختبر السلامة الرقمية"><div class="logo-name">مختبر السلامة الرقمية</div><div class="logo-en lat">Digital Security Lab</div></div>
+    <div class="cover-kicker">بوابة قصص النجاح السنوية · <span class="lat num">DSLab</span></div>
+    <h1>من لحظة الانقطاع..<br>إلى لحظة <span class="o">العودة</span></h1>
+    <p class="cover-vision">خط الدفاع الأول لحماية الصحافة اليمنية</p>
+    <div class="cover-meta">
+      <span>إصدار <b class="num">2026</b></span><span>·</span>
+      <span>مأرب</span><span>·</span>
+      <span>يناير – نوفمبر <b class="num">2026</b></span>
+    </div>
+    <div class="seal-zone">
+      <button id="seal" type="button" aria-label="اكسر الختم الذهبي وادخل إلى قصص النجاح">
+        <span class="seal-disc">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 6 L52 13 V30 C52 44 43 53 32 58 C21 53 12 44 12 30 V13 Z" stroke="#5A4408" stroke-width="3.4" fill="rgba(255,240,190,.25)"/>
+            <path d="M20 34 L27 34 L30 26 L34 42 L37 34 L45 34" stroke="#5A4408" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <svg class="cracks" viewBox="0 0 148 148" fill="none" aria-hidden="true">
+          <path d="M74 74 L58 40 L64 18 M74 74 L96 48 L118 44 M74 74 L52 96 L34 104 M74 74 L92 104 L96 128 M74 74 L74 110" stroke="#3D2E04" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="shard" style="top:6px;right:34px"></span>
+        <span class="shard" style="top:44px;left:2px"></span>
+        <span class="shard" style="bottom:10px;right:16px"></span>
+        <span class="shard" style="bottom:36px;left:12px"></span>
+      </button>
+      <div class="seal-label">اكسر الختم وادخل</div>
+      <div class="seal-sub">ست قصص حقيقية من أحد عشر شهراً من الحماية والاسترداد</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= HERO ======= -->
+<header class="hero" id="hero">
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">مختبر السلامة الرقمية · ضمن المنظمة الوطنية للإعلاميين «صدى»</div>
+        <h2>حين تنقطع الإشارة..<br>نعيدها إلى <span class="o">أصحابها</span></h2>
+        <p class="lead">توثيق بصري وتنفيذي لأثر مختبر السلامة الرقمي في حماية الصحفيين والمؤسسات الإعلامية اليمنية — أحد عشر شهراً من الاسترداد والتأمين والصدّ، يُروى هنا كما حدث: من لحظة الانقطاع إلى لحظة العودة.</p>
+        <span class="slogan">حمايتك الرقمية… رسالتك تستمر</span>
+      </div>
+      <div class="shield-box" aria-hidden="true">
+        <svg id="shield" viewBox="0 0 300 340" fill="none">
+          <path class="piece p1" d="M150 18 L258 56" stroke="#3E7BD6" stroke-width="13" stroke-linecap="round"/>
+          <path class="piece p2" d="M258 56 V168 C258 238 214 288 150 320" stroke="#1B4F9C" stroke-width="13" stroke-linecap="round"/>
+          <path class="piece p3" d="M150 320 C86 288 42 238 42 168 V56" stroke="#3E7BD6" stroke-width="13" stroke-linecap="round"/>
+          <path class="piece p4" d="M42 56 L150 18" stroke="#1B4F9C" stroke-width="13" stroke-linecap="round"/>
+          <circle class="piece p5" cx="150" cy="168" r="86" stroke="rgba(201,162,39,.55)" stroke-width="3" stroke-dasharray="5 9"/>
+          <path class="piece p6" d="M74 172 H118 L134 128 L158 216 L176 172 H228" stroke="#F5821F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="node n1" cx="150" cy="18" r="11" fill="#F5821F"/>
+          <circle class="node n2" cx="258" cy="56" r="11" fill="#E8C766"/>
+          <circle class="node n3" cx="42" cy="56" r="11" fill="#E8C766"/>
+          <circle class="node n4" cx="228" cy="172" r="9" fill="#F5821F"/>
+          <circle class="node n5" cx="74" cy="172" r="9" fill="#E8C766"/>
+          <circle class="node n6" cx="150" cy="320" r="11" fill="#F5821F"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="year-strip">
+      <div class="ys-title">العام في لمحة — يناير إلى نوفمبر <span class="num">2026</span></div>
+      <div class="ys-grid">
+        <div class="ys"><div class="big num" data-count="78">78</div><div class="cap">حالة فنية مسجلة</div></div>
+        <div class="ys"><div class="big num" data-count="166">166</div><div class="cap">تدخلاً تقنياً متخصصاً</div></div>
+        <div class="ys"><div class="big"><span class="num" data-count="85.9" data-dec="1">85.9</span><span class="u">%</span></div><div class="cap">نسبة الإنجاز الكلية</div></div>
+        <div class="ys"><div class="big num" data-count="0">0</div><div class="cap">اختراقات أمنية مسجلة</div></div>
+      </div>
+      <div class="ys-line"><b class="num">67</b> مستفيداً وجهة • <b class="num">66</b> عملية ومهمة داخلية بإنجاز <b class="num">100%</b></div>
+    </div>
+    <div class="scroll-cue">مرّر لتعيش الرحلة<span class="arr">↓</span></div>
+  </div>
+</header>
+
+<main>
+<!-- ======= STORIES ======= -->
+<section id="stories">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="no">أولاً · الرحلة</div>
+      <h2>ستة ملفات.. ست لحظات عودة</h2>
+      <p>قصص حقيقية من عمل المختبر خلال عام 2026، تُعرَّف بالنوع والتاريخ فقط حفاظاً على سرية أصحابها. افتح أي ملف لتعيش مراحله الثلاث: لحظة الانقطاع، ثم مسار التدخل التقني، ثم لحظة العودة والأثر.</p>
+    </div>
+
+    <div class="files" id="files">
+      <button class="file" type="button" data-panel="panel-1" aria-expanded="false">
+        <span class="tab">ملف <span class="num">01</span></span>
+        <div class="type">مؤسسات إعلامية</div><div class="date">سبتمبر ونوفمبر 2026</div>
+        <h3>«نزول ميداني وحماية مؤسسية شاملة»</h3>
+        <span class="open-hint"><span class="dot"></span>افتح الملف</span>
+      </button>
+      <button class="file" type="button" data-panel="panel-2" aria-expanded="false">
+        <span class="tab">ملف <span class="num">02</span></span>
+        <div class="type">صحفيات</div><div class="date">مايو 2026</div>
+        <h3>«استعادة المنبر النسوي من الاختفاء»</h3>
+        <span class="open-hint"><span class="dot"></span>افتح الملف</span>
+      </button>
+      <button class="file" type="button" data-panel="panel-3" aria-expanded="false">
+        <span class="tab">ملف <span class="num">03</span></span>
+        <div class="type">أزمات حرجة</div><div class="date">أغسطس وسبتمبر 2026</div>
+        <h3>«إنقاذ هاتف مشفّر وحسابات بنكية دون فقدان ملف واحد»</h3>
+        <span class="open-hint"><span class="dot"></span>افتح الملف</span>
+      </button>
+      <button class="file" type="button" data-panel="panel-4" aria-expanded="false">
+        <span class="tab">ملف <span class="num">04</span></span>
+        <div class="type">صحفيات</div><div class="date">نوفمبر 2026</div>
+        <h3>«تطهير حاسوب إعلامية من فيروسات التروجان واستعادة وسائط صحفية»</h3>
+        <span class="open-hint"><span class="dot"></span>افتح الملف</span>
+      </button>
+      <button class="file" type="button" data-panel="panel-5" aria-expanded="false">
+        <span class="tab">ملف <span class="num">05</span></span>
+        <div class="type">أزمات حرجة</div><div class="date">أغسطس – نوفمبر 2026</div>
+        <h3>«استرداد أرقام واتساب مستولى عليها والفحص الجنائي بعد الاحتجاز»</h3>
+        <span class="open-hint"><span class="dot"></span>افتح الملف</span>
+      </button>
+      <button class="file" type="button" data-panel="panel-6" aria-expanded="false">
+        <span class="tab">ملف <span class="num">06</span></span>
+        <div class="type">حصانة سيبرانية</div><div class="date">يناير – مارس 2026</div>
+        <h3>«الحصانة السيبرانية للخوادم: صدّ 3 هجمات كبرى بصفر اختراقات»</h3>
+        <span class="open-hint"><span class="dot"></span>افتح الملف</span>
+      </button>
+    </div>
+
+    <div class="panel" id="panel-1">
+      <div class="panel-head"><h3>نزول ميداني وحماية مؤسسية شاملة</h3><span class="meta">مؤسسات إعلامية · سبتمبر ونوفمبر 2026</span></div>
+      <div class="beats">
+        <div class="beat"><div class="b-no">المرحلة الأولى</div><h4>لحظة الانقطاع</h4>
+          <p>تعذّر الوصول إلى رقم الواتساب الرسمي لمؤسسة إعلامية (الرقم المرتبط بغرفة الأخبار)، مع مشكلات في كود التفعيل وحظر الرقم، إضافة إلى الحاجة إلى حماية وتوثيق الحساب الإخباري العاجل التابع للمؤسسة على منصات التواصل.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثانية</div><h4>مسار التدخل التقني</h4>
+          <p>نزول ميداني مباشر إلى مقر المؤسسة، استرداد رقم الواتساب الرسمي، حل مشكلة الكود والحظر، تأمينه وتفعيل التحقق بخطوتين ومفاتيح المرور، خدمة تأمين شخصية لرئيس المؤسسة (إعلامي)، توثيق الحساب الإخباري العاجل، مذكرة رسمية موجّهة إلى إدارة منصة إكس.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثالثة</div><h4>لحظة العودة والأثر</h4>
+          <p>استعادت المؤسسة قنوات بثها الإخباري دون توقف، وارتفع مستوى الحماية المؤسسية لحساباتها الرسمية، ورسّخ ذلك نموذج الشراكة الميدانية السريعة للمختبر.</p></div>
+      </div>
+      <div class="signal"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="s-txt">عادت الإشارة — قنوات البث تعمل دون توقف</span></div>
+      <div class="record"><b>سجل الملف:</b> حالتان موثقتان لهذه المؤسسة.</div>
+    </div>
+
+    <div class="panel" id="panel-2">
+      <div class="panel-head"><h3>استعادة المنبر النسوي من الاختفاء</h3><span class="meta">صحفيات · مايو 2026</span></div>
+      <div class="beats">
+        <div class="beat"><div class="b-no">المرحلة الأولى</div><h4>لحظة الانقطاع</h4>
+          <p>اختفاء مفاجئ للصفحة الرسمية لمنتدى للصحفيات على فيسبوك، ما هدّد بانقطاع صوت إعلامي نسوي فاعل وفقدان أرشيف وتفاعل جماهيري واسع.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثانية</div><h4>مسار التدخل التقني</h4>
+          <p>تحليل أسباب الاختفاء، إعداد اعتراض تقني موثَّق موجَّه إلى إدارة منصة فيسبوك وفق الضوابط المعتمدة، مراجعة صلاحيات الإدارة وسدّ الثغرات في حسابات المشرفين.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثالثة</div><h4>لحظة العودة والأثر</h4>
+          <p>عادت الصفحة إلى الظهور والعمل بكامل محتواها، وحُصّنت حسابات المشرفين ضد أي محاولات تعطيل أو استيلاء مستقبلية.</p></div>
+      </div>
+      <div class="signal"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="s-txt">عادت الإشارة — الصفحة تعمل بكامل محتواها</span></div>
+      <div class="record"><b>سجل الملف:</b> إنجاز <span class="num">100%</span>.</div>
+    </div>
+
+    <div class="panel" id="panel-3">
+      <div class="panel-head"><h3>إنقاذ هاتف مشفّر وحسابات بنكية دون فقدان ملف واحد</h3><span class="meta">أزمات حرجة · أغسطس وسبتمبر 2026</span></div>
+      <div class="beats">
+        <div class="beat"><div class="b-no">المرحلة الأولى</div><h4>لحظة الانقطاع</h4>
+          <p>هاتف ناشط وإعلامي تعرّض لتشفير كامل حال دون الوصول إلى بياناته الشخصية وتطبيقاته المالية (تطبيق بنكي وتطبيق دفع/تحويل مالي) وحساب واتساب، مع خطر فقدان الأرشيف الكامل عند أي محاولة تهيئة تقليدية للهاتف.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثانية</div><h4>مسار التدخل التقني</h4>
+          <p>مسار معالجة تقنية دقيقة لفك تشفير الهاتف دون اللجوء إلى تهيئة الذاكرة، إعادة تفعيل الحسابات والتطبيقات البنكية وحساب واتساب، ضبط إعدادات الحماية والنسخ الاحتياطي الآمن.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثالثة</div><h4>لحظة العودة والأثر</h4>
+          <p>أُنقذت جميع البيانات والملفات دون أي خسارة (استعادة <span class="num">100%</span>)، واستعاد المستفيد السيطرة الكاملة على حساباته البنكية ومنصات تواصله بأمان تام.</p></div>
+      </div>
+      <div class="signal"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="s-txt">عادت الإشارة — كل الملفات سليمة، بلا أي خسارة</span></div>
+      <div class="record"><b>سجل الملف:</b> حالة حرجة مكتملة.</div>
+    </div>
+
+    <div class="panel" id="panel-4">
+      <div class="panel-head"><h3>تطهير حاسوب إعلامية من فيروسات التروجان واستعادة وسائط صحفية</h3><span class="meta">صحفيات · نوفمبر 2026</span></div>
+      <div class="beats">
+        <div class="beat"><div class="b-no">المرحلة الأولى</div><h4>لحظة الانقطاع</h4>
+          <p>إعلامية وصحفيات ظهرت عليهن مؤشرات اختراق وبطء حاد في الأجهزة، مع شكوك في ارتباط أجهزتهن بأطراف خارجية، إضافة إلى تعذّر الوصول إلى رسائل البريد الرسمي وفقدان الوصول إلى ملفات محفوظة على وحدة تخزين (فلاش) بسعة <span class="num">32</span> غيغابايت.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثانية</div><h4>مسار التدخل التقني</h4>
+          <p>فحص عميق للحاسوب كشف عن فيروسات تروجان حاقنة، تطهيرها بالكامل، تفعيل بيئة عمل آمنة (نظام تشغيل وبرامج مكتبية)، فحص هاتف صحفية والتأكد من سلامته، تأمين بريدها الرسمي وحل مشكلة استلام الرسائل، استعادة بيانات وحدة التخزين (<span class="num">32</span> غيغابايت).</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثالثة</div><h4>لحظة العودة والأثر</h4>
+          <p>استعادت الصحفيات الثقة الكاملة بأجهزتهن وبياناتهن المهنية، مع رفع كفاءة بيئة العمل الرقمية وتأمين قنوات المراسلة الرسمية.</p></div>
+      </div>
+      <div class="signal"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="s-txt">عادت الإشارة — أجهزة نظيفة وبيانات مستعادة</span></div>
+      <div class="record"><b>سجل الملف:</b> <span class="num">11</span> حالة للصحفيات في عام 2026 ضمن هذه الفئة.</div>
+    </div>
+
+    <div class="panel" id="panel-5">
+      <div class="panel-head"><h3>استرداد أرقام واتساب مستولى عليها والفحص الجنائي بعد الاحتجاز</h3><span class="meta">أزمات حرجة · أغسطس – نوفمبر 2026</span></div>
+      <div class="beats">
+        <div class="beat"><div class="b-no">المرحلة الأولى</div><h4>لحظة الانقطاع</h4>
+          <p>تعرّض ناشطون وإعلاميون للاستيلاء على أرقام واتساب (منها أرقام على شبكة اتصالات محلية) من قبل جهات وأشخاص في صنعاء ومناطق خاضعة لسيطرة جماعة مسلحة؛ وفي حالة أخرى خرج إعلامي من الاحتجاز وكان هاتفه بحاجة إلى التحقق من خلوّه من أي برمجيات تجسس أو تتبع.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثانية</div><h4>مسار التدخل التقني</h4>
+          <p>إجراءات الاسترداد العاجل لأرقام الواتساب، طرد جميع الجلسات والأجهزة المرتبطة غير المصرّح بها، تفعيل التحقق بخطوتين وربط بريد آمن، فحص جنائي رقمي دقيق لهاتف الإعلامي بعد الاحتجاز للتأكد من خلوّه من أي تهديد.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثالثة</div><h4>لحظة العودة والأثر</h4>
+          <p>قُطع الطريق أمام انتحال صفة الإعلاميين أو الوصول إلى محادثاتهم ومصادرهم، وتوفّرت طمأنينة مهنية وأمنية فورية في أشد الظروف حساسية.</p></div>
+      </div>
+      <div class="signal"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="s-txt">عادت الإشارة — الأرقام بيد أصحابها من جديد</span></div>
+      <div class="record"><b>سجل الملف:</b> <span class="num">22</span> خدمة واتساب في هذه الفئة خلال الفترة.</div>
+    </div>
+
+    <div class="panel" id="panel-6">
+      <div class="panel-head"><h3>الحصانة السيبرانية للخوادم: صدّ 3 هجمات كبرى بصفر اختراقات</h3><span class="meta">حصانة سيبرانية · يناير – مارس 2026</span></div>
+      <div class="beats">
+        <div class="beat"><div class="b-no">المرحلة الأولى</div><h4>لحظة الانقطاع</h4>
+          <p><span class="num">3</span> موجات هجومية كبرى استهدفت البنية التحتية والخوادم في مطلع عام 2026، عبر محاولات القوة الغاشمة (تخمين كلمات المرور)، وحقن قواعد البيانات (<span class="lat">SQL Injection</span>)، وهجمات حجب الخدمة الموزّع (<span class="lat">DDoS</span>)، كلها في شهر يناير.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثانية</div><h4>مسار التدخل التقني</h4>
+          <p>تفعيل خطط الاستجابة الاستباقية، رصد أنماط الهجوم، تطبيق قواعد العزل والتصفية وتحصين الخوادم، ضمن <span class="num">5</span> عمليات أمنية وهندسية متكاملة خلال الربع الأول.</p></div>
+        <div class="beat"><div class="b-no">المرحلة الثالثة</div><h4>لحظة العودة والأثر</h4>
+          <p>حصانة سيبرانية كاملة (إنجاز <span class="num">100%</span>) وصفر اختراقات أو تسريب بيانات، وأسّس ذلك لبيئة تشغيلية صلبة استندت إليها جميع خدمات المختبر طوال العام.</p></div>
+      </div>
+      <div class="signal"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="s-txt">عادت الإشارة — صفر اختراقات، صفر تسريب</span></div>
+      <div class="record"><b>سجل الملف:</b> <span class="num">5</span> عمليات أمنية وهندسية في الربع الأول.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TIMELINE ======= -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="no">ثانياً · فصول العام</div>
+      <h2>رحلة العام فصلاً بعد فصل</h2>
+      <p>من الحصانة السيبرانية في مطلع العام إلى التوثيق والأتمتة المؤسسية في ختامه — تتطابق أرقام الفصول مع إجمالي العام: <span class="num">78</span> حالة و<span class="num">166</span> تدخلاً.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+
+      <article class="chapter rv">
+        <div class="when">الربع الأول · يناير – مارس</div>
+        <h3>الحصانة السيبرانية</h3>
+        <p>صدّ واحتواء <span class="num">3</span> هجمات كبرى في يناير، وتحصين الخوادم والبنية التحتية قبل أن تبدأ خدمة العام فعلياً.</p>
+        <div class="stamps">
+          <div class="stamp"><div class="v num">3</div><div class="k">هجمات كبرى صُدّت</div></div>
+          <div class="stamp"><div class="v num">5</div><div class="k">عمليات أمنية</div></div>
+          <div class="stamp"><div class="v num">0</div><div class="k">اختراقات</div></div>
+        </div>
+      </article>
+
+      <article class="chapter rv">
+        <div class="when">الربع الثاني · أبريل – يونيو</div>
+        <h3>التأسيس وبناء المنصة</h3>
+        <p>إطلاق البنية التحتية وتنفيذ <span class="num">53</span> مهمة داخلية، وبدء استقبال الحالات الخارجية واستعادة صفحة منتدى الصحفيات.</p>
+        <div class="stamps">
+          <div class="stamp"><div class="v num">10</div><div class="k">حالات</div></div>
+          <div class="stamp"><div class="v num">20</div><div class="k">تدخلاً</div></div>
+          <div class="stamp"><div class="v"><span class="num">100</span>%</div><div class="k">نسبة الإنجاز</div></div>
+        </div>
+      </article>
+
+      <article class="chapter rv">
+        <div class="when">الربع الثالث · يوليو – سبتمبر</div>
+        <h3>ذروة الاستجابة الميدانية</h3>
+        <p>أعلى وتيرة دعم فني في العام، شملت النزول الميداني للمؤسسة الإعلامية، وفك تشفير هاتف دون فقدان البيانات، وفحصاً جنائياً.</p>
+        <div class="stamps">
+          <div class="stamp"><div class="v num">35</div><div class="k">حالة</div></div>
+          <div class="stamp"><div class="v num">75</div><div class="k">تدخلاً</div></div>
+          <div class="stamp"><div class="v"><span class="num">91.4</span>%</div><div class="k">نسبة الإنجاز</div></div>
+        </div>
+      </article>
+
+      <article class="chapter rv">
+        <div class="when">أكتوبر · الشهر العاشر</div>
+        <h3>تكثيف الحماية والاسترداد</h3>
+        <p>معالجة <span class="num">20</span> حالة متسارعة في فيسبوك وواتساب وإنستغرام، واستعادة بيانات وحدة تخزين مهمة في سيئون.</p>
+        <div class="stamps">
+          <div class="stamp"><div class="v num">20</div><div class="k">حالة</div></div>
+          <div class="stamp"><div class="v num">41</div><div class="k">تدخلاً</div></div>
+          <div class="stamp"><div class="v"><span class="num">80.0</span>%</div><div class="k">نسبة الإنجاز</div></div>
+        </div>
+      </article>
+
+      <article class="chapter rv">
+        <div class="when">نوفمبر · الشهر الحادي عشر</div>
+        <h3>التوثيق والأتمتة المؤسسية</h3>
+        <p>تطهير أجهزة من فيروسات التروجان الحاقنة، واسترداد أرقام واتساب مستولى عليها، وتوثيق الحسابات وتطوير الأتمتة.</p>
+        <div class="stamps">
+          <div class="stamp"><div class="v num">13</div><div class="k">حالة</div></div>
+          <div class="stamp"><div class="v num">30</div><div class="k">تدخلاً</div></div>
+          <div class="stamp"><div class="v num">3</div><div class="k">مهام داخلية</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= OBSERVATORY ======= -->
+<section id="observatory">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="no">ثالثاً · مرصد الاستجابة</div>
+      <h2>أين وقع العمل؟ وبأي حجم؟</h2>
+      <p><span class="num">109</span> خدمات فنية عبر <span class="num">12</span> مساراً — تُعرض هنا الأرقام الدقيقة المعلنة فقط، وتُذكر بقية المسارات بالاسم دون أعداد.</p>
+    </div>
+
+    <div class="obs-grid">
+      <div class="card rv" data-bars>
+        <h3>توزيع الخدمات حسب المنصة والمسار</h3>
+        <p class="sub">أبرز المسارات بالأرقام الدقيقة المعلنة في سجل العام.</p>
+        <div class="bar-row">
+          <div class="br-top"><span class="name">فيسبوك</span><span class="val"><span class="num">33</span> خدمة <small>· منها <span class="num">29</span> مكتملة</small></span></div>
+          <div class="track"><div class="fill" style="--w:1"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="br-top"><span class="name">واتساب</span><span class="val"><span class="num">22</span> خدمة <small>· منها <span class="num">19</span> مكتملة</small></span></div>
+          <div class="track"><div class="fill" style="--w:.667"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="br-top"><span class="name">فحص وتطهير الأجهزة والهواتف</span><span class="val"><span class="num">11</span> خدمة <small>· إنجاز <span class="num">100%</span></small></span></div>
+          <div class="track"><div class="fill blue" style="--w:.333"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="br-top"><span class="name">إنستغرام</span><span class="val"><span class="num">10</span> خدمات</span></div>
+          <div class="track"><div class="fill" style="--w:.303"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="br-top"><span class="name">البريد الإلكتروني</span><span class="val"><span class="num">7</span> خدمات</span></div>
+          <div class="track"><div class="fill blue" style="--w:.212"></div></div>
+        </div>
+        <p class="note">المسارات السبعة المتبقية تُذكر بالاسم دون أعداد دقيقة، لأن المصدر لا يعطي لها إلا قراءات تقريبية من رسم بياني — فلا تُعرض كأرقام مؤكدة.</p>
+        <div class="chips">
+          <span class="chip">أنظمة التشغيل والبرمجيات</span>
+          <span class="chip">الاستشارات والأدوات</span>
+          <span class="chip">الحسابات البنكية والبيانات</span>
+          <span class="chip">منصة إكس</span>
+          <span class="chip">السحابات</span>
+          <span class="chip">حسابات عامة</span>
+          <span class="chip">مسار أخير صغير</span>
+        </div>
+      </div>
+
+      <div class="card rv" data-bars>
+        <h3>من وصلت إليهم الحماية؟</h3>
+        <p class="sub"><span class="num">67</span> مستفيداً وجهة فريدة، و<span class="num">78</span> حالة، و<span class="num">166</span> تدخلاً — موزعة كالتالي:</p>
+        <div class="bene">
+          <div class="b"><div class="t">الذكور</div>
+            <div class="r"><span>مستفيد فريد</span><b class="num">54</b></div>
+            <div class="r"><span>حالة</span><b class="num">63</b></div>
+            <div class="r"><span>تدخلاً</span><b class="num">132</b></div>
+          </div>
+          <div class="b"><div class="t">الصحفيات والإعلاميات</div>
+            <div class="r"><span>فريدة</span><b class="num">10</b></div>
+            <div class="r"><span>حالة</span><b class="num">11</b></div>
+            <div class="r"><span>تدخلاً</span><b class="num">25</b></div>
+          </div>
+          <div class="b"><div class="t">المؤسسات الإعلامية</div>
+            <div class="r"><span>مؤسسة</span><b class="num">3</b></div>
+            <div class="r"><span>حالات</span><b class="num">4</b></div>
+            <div class="r"><span>تدخلات</span><b class="num">9</b></div>
+          </div>
+        </div>
+        <div class="stack" role="img" aria-label="شريط حصص الفئات من الحالات الثماني والسبعين">
+          <i class="s1" style="width:80.8%"></i><i class="s2" style="width:14.1%"></i><i class="s3" style="width:5.1%"></i>
+        </div>
+        <div class="stack-legend">
+          <span><i style="background:var(--blue2)"></i>الذكور <b class="num">80.8%</b></span>
+          <span><i style="background:var(--orange)"></i>الصحفيات <b class="num">14.1%</b></span>
+          <span><i style="background:var(--gold)"></i>المؤسسات <b class="num">5.1%</b></span>
+        </div>
+        <p class="note">هذه النسب هي حصة كل فئة من <b>الحالات الـ<span class="num">78</span></b> — وليست من المستفيدين الـ<span class="num">67</span>.</p>
+      </div>
+    </div>
+
+    <div class="internal rv">
+      <div class="big num">66</div>
+      <p><b>عملية ومهمة داخلية</b> أُنجزت بنسبة <b class="num">100%</b> — منها <b class="num">5</b> عمليات دفاع سيبراني و<b class="num">61</b> مهمة داخلية لبناء المنصة وتشغيلها. هي العمود الذي استندت إليه كل خدمة وصلت إلى الصحفيين والمؤسسات طوال العام.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SERVICES ======= -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="no">رابعاً · خدمات المختبر</div>
+      <h2>ثلاث خدمات رئيسية.. وسجلّ كامل</h2>
+      <p>من فحص الجهاز المشتبه به إلى الاستجابة العاجلة لحظة الأزمة — منظومة واحدة تحمي الصحفي وهاتفه وحساباته ومصادره.</p>
+    </div>
+    <div class="svc-main">
+      <div class="svc rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/><path d="M7.5 10.5 h2 l1.2-2.4 1.6 4.8 1.2-2.4 h2"/></svg></div>
+        <h3>مختبر الفحص</h3>
+        <p>فحص الأجهزة والهواتف وتطهيرها من الفيروسات، والفحص الجنائي الرقمي بعد الاحتجاز، وفك تشفير الهواتف دون فقدان البيانات.</p>
+      </div>
+      <div class="svc rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L22 8 L12 13 L2 8 Z"/><path d="M6 10.5 V16 c0 1.7 2.7 3 6 3 s6-1.3 6-3 v-5.5"/><path d="M22 8 v5"/></svg></div>
+        <h3>التدريب الرقمي</h3>
+        <p>بناء الوعي والجاهزية الرقمية لدى الصحفيين والصحفيات والمؤسسات، حتى تصبح الحماية عادة يومية لا ردّ فعل عند الأزمة.</p>
+      </div>
+      <div class="svc rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L20 6 v6 c0 4.5-3.4 7.6-8 9 c-4.6-1.4-8-4.5-8-9 V6 Z"/><path d="M8 12 h2.4 L12 9.4 L13.8 14.6 L15 12 h1.6"/></svg></div>
+        <h3>استجابة الطوارئ</h3>
+        <p>استرداد الحسابات والأرقام المستولى عليها، والتدخل العاجل عند الاختراق أو الحظر أو الاختفاء — ميدانياً عند الحاجة.</p>
+      </div>
+    </div>
+
+    <div class="registry rv">
+      <h3>سجل الخدمات الكامل — <span class="num">13</span> خدمة</h3>
+      <ol class="reg-list">
+        <li>استرداد الحسابات والأرقام المستولى عليها</li>
+        <li>تأمين الحسابات: التحقق بخطوتين، مفاتيح المرور، ربط بريد آمن، طرد الجلسات والأجهزة المرتبطة</li>
+        <li>توثيق الحسابات لدى المنصات وإعداد المذكرات والاعتراضات الرسمية الموجهة إلى إدارات المنصات</li>
+        <li>فحص الأجهزة والهواتف وتطهيرها من الفيروسات (تروجان حاقنة) والفحص الجنائي الرقمي بعد الاحتجاز</li>
+        <li>فك تشفير الهواتف دون تهيئة الذاكرة</li>
+        <li>استعادة البيانات من وحدات التخزين</li>
+        <li>تأمين البريد الإلكتروني الرسمي وحل مشكلات استلام الرسائل</li>
+        <li>تأمين التطبيقات البنكية وتطبيقات الدفع</li>
+        <li>تفعيل بيئة عمل آمنة (أنظمة تشغيل وبرامج مكتبية) والنسخ الاحتياطي الآمن</li>
+        <li>الدفاع السيبراني عن الخوادم والبنية التحتية: صدّ القوة الغاشمة وحقن قواعد البيانات وحجب الخدمة الموزّع</li>
+        <li>النزول الميداني المباشر إلى مقار المؤسسات</li>
+        <li>الاستشارات والأدوات الرقمية</li>
+        <li>التوثيق والأتمتة المؤسسية</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TESTIMONIALS ======= -->
+<section id="voices">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="no">خامساً · شهادات القيادة</div>
+      <h2>ماذا يقول من يقود هذا العمل؟</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote rv"><span class="mark">”</span>
+        <blockquote>حماية الصحفي اليوم تبدأ من حماية هاتفه وحساباته ومصادره الرقمية، وإن ما حققه المختبر في 2026 يبرهن أن الاستثمار في الأمن الرقمي استثمار مباشر في بقاء الكلمة الحرة واستمرار المنابر الإعلامية.</blockquote>
+        <div class="who">المدير التنفيذي للمنظمة الأم</div>
+      </div>
+      <div class="quote rv"><span class="mark">”</span>
+        <blockquote>انتقل العمل خلال العام من رد الفعل السريع إلى بناء منظومة عمل معيارية دقيقة، من صدّ الهجمات السيبرانية في الربع الأول إلى تنفيذ 166 تدخلاً تقنياً موثقاً بمؤشرات أداء قابلة للقياس، بما يضمن استدامة الحماية وتصاعد الجاهزية.</blockquote>
+        <div class="who">مدير إدارة تقنية المعلومات</div>
+      </div>
+      <div class="quote rv"><span class="mark">”</span>
+        <blockquote>أجمل لحظة في العمل هي لحظة عودة الحساب أو استرداد الرقم أو تطهير جهاز صحفي كان يظن أن أرشيفه قد ضاع، وإن البوابة السنوية المتجددة صُممت لتوثيق هذا الأثر عاماً بعد عام.</blockquote>
+        <div class="who">مساعد المختص التقني في المختبر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ARCHIVE ======= -->
+<section id="archive">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="no">سادساً · الأرشيف السنوي</div>
+      <h2>أرشيف يتجدد.. عاماً بعد عام</h2>
+      <p>كل عام يُوثَّق فيه الأثر وتتحول كل حالة معالجة إلى قصة نجاح — لتبقى الحماية مستدامة والجاهزية متصاعدة.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="إصدارات الأرشيف السنوي">
+      <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="tab-2026">إصدار <span class="num">2026</span></button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-2027">إصدار <span class="num">2027</span> · قريباً</button>
+    </div>
+    <div class="tab-panel show" id="tab-2026" role="tabpanel">
+      <h3>إصدار 2026 — مكتمل</h3>
+      <p>ست قصص نجاح حقيقية، و<span class="num">78</span> حالة فنية، و<span class="num">166</span> تدخلاً تقنياً، ونسبة إنجاز كلية <span class="num">85.9%</span>، وصفر اختراقات رغم صدّ <span class="num">3</span> هجمات كبرى — خلال الفترة من يناير إلى نوفمبر 2026، لصالح <span class="num">67</span> مستفيداً وجهة من الصحفيين والصحفيات والمؤسسات الإعلامية اليمنية.</p>
+      <button class="print-btn" type="button" id="printBtn">طباعة / حفظ PDF</button>
+    </div>
+    <div class="tab-panel" id="tab-2027" role="tabpanel">
+      <div class="soon">
+        <div class="big">قريباً</div>
+        <p>إصدار 2027 يُفتح مع أول قصص العام الجديد — الأرشيف بانتظار لحظات عودة جديدة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-slogan">حمايتك الرقمية… رسالتك تستمر</div>
+    <p>مختبر السلامة الرقمية — خط الدفاع الأول لحماية الصحافة اليمنية، ضمن المنظمة الوطنية للإعلاميين «صدى». أُطلق من مأرب في 3 مايو 2026، ويوثّق هذا الإصدار عمله من يناير إلى نوفمبر 2026.</p>
+    <div class="f-meta">بوابة قصص النجاح السنوية · إصدار <span class="num">2026</span> · مأرب</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var cover=document.getElementById('cover'), seal=document.getElementById('seal'),
+      hero=document.getElementById('hero'), opened=false;
+
+  function countUp(el){
+    var target=parseFloat(el.getAttribute('data-count')), dec=parseInt(el.getAttribute('data-dec')||'0',10),
+        t0=null, dur=720;
+    if(target===0){el.textContent='0';return;}
+    function step(t){
+      if(!t0)t0=t;
+      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent=(target*e).toFixed(dec);
+      if(p<1)requestAnimationFrame(step); else el.textContent=target.toFixed(dec);
+    }
+    requestAnimationFrame(step);
+  }
+  function runCounters(scope){
+    var els=scope.querySelectorAll('[data-count]');
+    for(var i=0;i<els.length;i++)countUp(els[i]);
+  }
+
+  var shards=seal.querySelectorAll('.shard');
+  var shardMoves=['translate(46px,-58px) rotate(140deg)','translate(-58px,-30px) rotate(-120deg)',
+                  'translate(54px,44px) rotate(90deg)','translate(-48px,52px) rotate(-160deg)'];
+  function openPortal(){
+    if(opened)return; opened=true;
+    seal.classList.add('cracking');
+    setTimeout(function(){
+      seal.classList.add('broken');
+      for(var i=0;i<shards.length;i++)shards[i].style.transform=shardMoves[i];
+    },380);
+    setTimeout(function(){
+      cover.classList.add('lift');
+      window.scrollTo(0,0);
+      hero.classList.add('live');
+      runCounters(hero);
+    },760);
+    setTimeout(function(){cover.style.display='none';},1560);
+  }
+  seal.addEventListener('click',openPortal);
+
+  /* case files: one open at a time */
+  var files=document.querySelectorAll('.file'), panels=document.querySelectorAll('.panel');
+  files.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-panel'), target=document.getElementById(id),
+          wasOpen=target.classList.contains('show');
+      panels.forEach(function(p){p.classList.remove('show');});
+      files.forEach(function(b){b.classList.remove('open');b.setAttribute('aria-expanded','false');
+        b.querySelector('.open-hint').lastChild.textContent='افتح الملف';});
+      if(!wasOpen){
+        target.classList.add('show');
+        btn.classList.add('open');btn.setAttribute('aria-expanded','true');
+        btn.querySelector('.open-hint').lastChild.textContent='أغلق الملف';
+        setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'nearest'});},80);
+      }
+    });
+  });
+
+  /* reveal + bars */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:.16});
+  document.querySelectorAll('.rv,[data-bars]').forEach(function(el){io.observe(el);});
+
+  /* timeline progress */
+  var tl=document.getElementById('tl'), fill=document.getElementById('tlFill'), ticking=false;
+  function tlUpdate(){
+    ticking=false;
+    var r=tl.getBoundingClientRect(), vh=window.innerHeight;
+    var p=(vh*0.72-r.top)/Math.max(1,r.height);
+    p=Math.max(0,Math.min(1,p));
+    fill.style.transform='scaleY('+p+')';
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(tlUpdate);}
+  },{passive:true});
+  window.addEventListener('resize',tlUpdate);
+  tlUpdate();
+
+  /* archive tabs */
+  var tabBtns=document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tabBtns.forEach(function(b){b.setAttribute('aria-selected','false');});
+      btn.setAttribute('aria-selected','true');
+      document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('show');});
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('show');
+    });
+  });
+
+  document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+})();
+</script>
+</body>
+</html>
