@@ -27,7 +27,7 @@ h1,h2,h3,.disp{font-family:'El Messiri','Tajawal',serif}
 ::selection{background:var(--orange);color:#14100a}
 
 /* ---------- COVER / PORTAL ---------- */
-#cover{position:fixed;inset:0;z-index:60;background:
+#cover{position:fixed;inset:0;z-index:60;overflow-y:auto;background:
   radial-gradient(900px 560px at 50% -10%,rgba(27,79,156,.55),transparent 65%),
   radial-gradient(700px 500px at 85% 110%,rgba(245,130,31,.14),transparent 60%),
   linear-gradient(180deg,#0B1120,#070B14);
@@ -36,19 +36,19 @@ h1,h2,h3,.disp{font-family:'El Messiri','Tajawal',serif}
 #cover::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
 #cover::after{content:"";position:absolute;inset:20px;border:1px solid rgba(201,162,39,.12);pointer-events:none}
 #cover.lift{transform:translateY(-102%);opacity:.4;pointer-events:none}
-.cover-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:860px}
-.logo-plate{background:var(--paper);border-radius:16px;padding:16px 30px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,39,.5)}
-.logo-plate img{display:block;width:132px;height:auto;margin:0 auto}
+.cover-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:860px;margin:auto}
+.logo-plate{background:var(--paper);border-radius:16px;padding:14px 30px 12px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,39,.5)}
+.logo-plate img{display:block;width:118px;height:auto;margin:0 auto}
 .logo-name{color:#123A73;font-family:'El Messiri',serif;font-weight:700;font-size:1.28rem;margin-top:6px}
 .logo-en{color:#3E5A86;font-size:.72rem;font-weight:700}
-.cover-kicker{margin-top:26px;color:var(--gold2);font-size:.85rem;font-weight:700}
-#cover h1{font-size:clamp(2rem,6.4vw,4.1rem);line-height:1.25;margin:10px 0 6px;font-weight:700}
+.cover-kicker{margin-top:18px;color:var(--gold2);font-size:.85rem;font-weight:700}
+#cover h1{font-size:clamp(1.9rem,5.6vw,3.5rem);line-height:1.25;margin:10px 0 6px;font-weight:700}
 #cover h1 .o{color:var(--orange)}
 .cover-vision{font-size:clamp(1.05rem,2.6vw,1.45rem);color:#D8DEEA;margin:0}
-.cover-meta{margin-top:16px;color:var(--mut);font-size:.95rem;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cover-meta{margin-top:12px;color:var(--mut);font-size:.95rem;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .cover-meta b{color:var(--paper)}
-.seal-zone{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:12px}
-#seal{position:relative;width:148px;height:148px;border:0;background:none;padding:0;border-radius:50%}
+.seal-zone{margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#seal{position:relative;width:132px;height:132px;border:0;background:none;padding:0;border-radius:50%}
 #seal:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
 .seal-disc{position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(circle at 34% 28%,#F3D98B,#C9A227 45%,#8A6D14 78%,#6E560E);
@@ -116,8 +116,115 @@ section{padding:72px 0 8px}
 .sec-head .no{color:var(--orange);font-weight:800}
 .sec-head h2{font-size:clamp(1.7rem,4.2vw,2.6rem);margin:6px 0 8px;line-height:1.35}
 .sec-head p{color:var(--mut);line-height:1.9;margin:0;max-width:72ch;font-size:1.05rem}
-.rv{opacity:1;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv{opacity:1;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{transform:none}
+
+/* ---------- v2 LUXURY LAYERS ---------- */
+header,main,footer{position:relative;z-index:1}
+.grain{position:fixed;inset:-60%;z-index:200;pointer-events:none;opacity:.05;
+  background-image:url("assets/grain.png");background-size:160px 160px;
+  animation:grainShift 1.2s steps(4) infinite}
+@keyframes grainShift{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}100%{transform:translate(0,0)}}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;width:62vw;height:62vw;border-radius:50%;filter:blur(90px)}
+.glow .g1{top:-20vw;right:-14vw;background:radial-gradient(circle,rgba(62,123,214,.5),transparent 65%);animation:glowPulse 9s ease-in-out infinite}
+.glow .g2{bottom:-24vw;left:-16vw;background:radial-gradient(circle,rgba(245,130,31,.34),transparent 65%);animation:glowPulse 11s ease-in-out infinite reverse}
+@keyframes glowPulse{0%,100%{opacity:.38}50%{opacity:.62}}
+
+/* HUD: logo + section + sound + scroll progress */
+#hud{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;gap:14px;
+  padding:10px 22px;background:rgba(10,14,26,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line2);transform:translateY(-110%);transition:transform .6s var(--ease)}
+body.portal-open #hud{transform:none}
+#hud .h-logo{width:34px;height:34px;border-radius:9px;background:var(--paper);padding:3px;flex:none}
+#hud .h-logo img{width:100%;height:100%;object-fit:contain;display:block}
+#hud .h-title{font-weight:800;font-size:.95rem;white-space:nowrap}
+#hud .h-sec{color:var(--mut);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud .spacer{flex:1}
+#sndBtn{background:rgba(201,162,39,.12);border:1px solid var(--line);color:var(--gold2);border-radius:999px;
+  padding:8px 16px;font-weight:800;font-size:.9rem;min-height:38px;white-space:nowrap}
+#progress{position:absolute;bottom:-1px;right:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--blue2),var(--orange),var(--gold2));transition:width .12s linear}
+
+/* dual-logo lockup (Lab + Sada) */
+.dual-logos{display:flex;align-items:stretch;gap:14px;justify-content:center;flex-wrap:wrap}
+.dual-logos .within{align-self:center;color:var(--gold2);font-weight:800;font-size:.95rem}
+.sada-plate{display:flex;align-items:center;padding:14px 22px}
+.sada-plate img{width:150px}
+.f-logos{display:flex;gap:16px;justify-content:center;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.f-logo{background:var(--paper);border-radius:12px;padding:10px 18px;display:inline-flex;align-items:center}
+.f-logo img{height:44px;width:auto;display:block}
+.f-within{color:var(--gold2);font-weight:800}
+
+/* ghost words behind section heads */
+.sec-head{position:relative}
+.sec-head::after{content:attr(data-ghost);position:absolute;top:-16px;inset-inline-end:-4px;
+  font-family:'El Messiri',serif;font-size:clamp(3.2rem,9vw,6.2rem);font-weight:700;line-height:1;
+  color:rgba(232,199,102,.06);pointer-events:none;white-space:nowrap;z-index:0}
+.sec-head>*{position:relative;z-index:1}
+
+/* word-rise (Arabic-safe: whole words rise, letters never split) */
+.w{display:inline-block}
+.cover-in .w{animation:wordIn .65s var(--ease) both;animation-delay:var(--wd,0s)}
+@keyframes wordIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero .w{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--wd,0s)}
+.hero.live .w{opacity:1;transform:none}
+.hero .w.accent{color:var(--orange)}
+
+/* signal ticker */
+.ticker{position:relative;z-index:1;overflow:hidden;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);
+  background:linear-gradient(90deg,rgba(27,79,156,.28),rgba(201,162,39,.10),rgba(27,79,156,.28));padding:13px 0}
+.ticker-in{display:flex;width:max-content;direction:ltr;animation:tick 26s linear infinite}
+.ticker span{font-family:'El Messiri',serif;font-size:1.12rem;color:var(--gold2);white-space:nowrap;padding:0 18px}
+.ticker b{color:var(--orange);font-weight:400}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* shimmer sweep on the year strip */
+.year-strip{position:relative;overflow:hidden}
+.year-strip::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(232,199,102,.16) 50%,transparent 58%);
+  transform:translateX(-120%)}
+.hero.live .year-strip::after{animation:shimmer 1.1s var(--ease) .9s 1}
+@keyframes shimmer{to{transform:translateX(120%)}}
+
+/* glass file-cards */
+.file{background:linear-gradient(160deg,rgba(27,79,156,.34),rgba(17,26,46,.78) 55%,rgba(13,21,38,.92));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.file::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,199,102,.7),transparent)}
+
+/* punch-in evidence */
+.panel.show .signal{animation:punch .5s var(--ease) .12s both}
+.panel.show .record{animation:punch .5s var(--ease) .24s both}
+@keyframes punch{0%{opacity:0;transform:scale(.92)}60%{opacity:1;transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
+.chapter.in .stamp{animation:punch .45s var(--ease) both}
+.chapter.in .stamp:nth-child(2){animation-delay:.14s}
+.chapter.in .stamp:nth-child(3){animation-delay:.28s}
+
+/* orbiting service cards */
+.svc{animation:floaty 7s ease-in-out infinite}
+.svc:nth-child(2){animation-duration:8.4s;animation-delay:.7s}
+.svc:nth-child(3){animation-duration:9.2s;animation-delay:1.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.svc .ic{position:relative}
+.svc .ic::after{content:"";position:absolute;inset:-7px;border:1px dashed rgba(201,162,39,.45);border-radius:20px;animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+
+/* staggered groups */
+#files .file:nth-child(2),.svc-main .svc:nth-child(2),.quotes .quote:nth-child(2){--d:.1s}
+#files .file:nth-child(3),.svc-main .svc:nth-child(3),.quotes .quote:nth-child(3){--d:.2s}
+#files .file:nth-child(4){--d:.3s}
+#files .file:nth-child(5){--d:.4s}
+#files .file:nth-child(6){--d:.5s}
+.tl .chapter:nth-child(3){--d:.1s}
+.tl .chapter:nth-child(4){--d:.18s}
+.tl .chapter:nth-child(5){--d:.26s}
+.tl .chapter:nth-child(6){--d:.34s}
+
+/* footer slogan: word-scatter */
+footer .f-slogan .w{opacity:0;transform:translateY(14px) rotate(var(--wr,0deg));
+  transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--wd,0s)}
+footer.inview .f-slogan .w{opacity:1;transform:none}
 
 /* case files */
 .files{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -136,7 +243,7 @@ section{padding:72px 0 8px}
 .panel{margin-top:20px;border:1px solid var(--line);border-radius:20px;overflow:hidden;
   background:linear-gradient(180deg,#121C33,#0C1425);display:none}
 .panel.show{display:block;animation:panelIn .55s var(--ease)}
-@keyframes panelIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
 .panel-head{padding:24px 26px 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
 .panel-head h3{margin:0;font-size:1.55rem;line-height:1.55}
 .panel-head .meta{color:var(--mut);font-size:.95rem}
@@ -282,6 +389,9 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 }
 @media (max-width:620px){
   section{padding:54px 0 4px}
+  #hud{padding:10px 14px;gap:10px}
+  #hud .h-title{display:none}
+  #sndBtn{padding:8px 12px;font-size:.85rem}
   .ys-grid{grid-template-columns:1fr 1fr}
   .files,.quotes,.svc-main,.bene,.reg-list{grid-template-columns:1fr}
   .tl{padding-inline-start:34px}
@@ -296,9 +406,10 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
+  .grain,.glow{display:none}
 }
 @media print{
-  #cover,.scroll-cue,.print-btn,.tabs{display:none!important}
+  #cover,.scroll-cue,.print-btn,.tabs,#hud,.ticker,.grain,.glow{display:none!important}
   body{background:#fff;color:#111}
   .rv{opacity:1;transform:none}
   .panel{display:block!important}
@@ -309,12 +420,28 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 </head>
 <body>
 
+<!-- ======= HUD (appears after the seal is broken) ======= -->
+<div id="hud" role="status" aria-label="شريط الحالة">
+  <span class="h-logo"><img src="assets/logo-mark.png" alt="شعار مختبر السلامة الرقمية"></span>
+  <span class="h-title">بوابة قصص النجاح · <span class="num">2026</span></span>
+  <span class="h-sec" id="hSec">البوابة</span>
+  <span class="spacer"></span>
+  <button id="sndBtn" type="button" aria-pressed="true">الصوت: يعمل</button>
+  <div id="progress" aria-hidden="true"></div>
+</div>
+<div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
 <!-- ======= COVER ======= -->
 <div id="cover" role="dialog" aria-label="غلاف بوابة قصص النجاح">
   <div class="cover-in">
-    <div class="logo-plate"><img src="assets/logo-mark.png" alt="شعار مختبر السلامة الرقمية"><div class="logo-name">مختبر السلامة الرقمية</div><div class="logo-en lat">Digital Security Lab</div></div>
+    <div class="dual-logos">
+      <div class="logo-plate"><img src="assets/logo-mark.png" alt="شعار مختبر السلامة الرقمية"><div class="logo-name">مختبر السلامة الرقمية</div><div class="logo-en lat">Digital Security Lab</div></div>
+      <div class="within">ضمن</div>
+      <div class="logo-plate sada-plate"><img src="assets/sada-logo.png" alt="شعار المنظمة الوطنية للإعلاميين «صدى»"></div>
+    </div>
     <div class="cover-kicker">بوابة قصص النجاح السنوية · <span class="lat num">DSLab</span></div>
-    <h1>من لحظة الانقطاع..<br>إلى لحظة <span class="o">العودة</span></h1>
+    <h1><span class="w" style="--wd:.05s">من</span> <span class="w" style="--wd:.13s">لحظة</span> <span class="w" style="--wd:.21s">الانقطاع..</span><br><span class="w" style="--wd:.32s">إلى</span> <span class="w" style="--wd:.40s">لحظة</span> <span class="w o" style="--wd:.48s">العودة</span></h1>
     <p class="cover-vision">خط الدفاع الأول لحماية الصحافة اليمنية</p>
     <div class="cover-meta">
       <span>إصدار <b class="num">2026</b></span><span>·</span>
@@ -350,7 +477,7 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
     <div class="hero-grid">
       <div>
         <div class="eyebrow">مختبر السلامة الرقمية · ضمن المنظمة الوطنية للإعلاميين «صدى»</div>
-        <h2>حين تنقطع الإشارة..<br>نعيدها إلى <span class="o">أصحابها</span></h2>
+        <h2><span class="w" style="--wd:.05s">حين</span> <span class="w" style="--wd:.13s">تنقطع</span> <span class="w" style="--wd:.21s">الإشارة..</span><br><span class="w" style="--wd:.32s">نعيدها</span> <span class="w" style="--wd:.40s">إلى</span> <span class="w" style="--wd:.48s">أصحابها</span><span class="w accent" style="--wd:.58s">.</span></h2>
         <p class="lead">توثيق بصري وتنفيذي لأثر مختبر السلامة الرقمي في حماية الصحفيين والمؤسسات الإعلامية اليمنية — أحد عشر شهراً من الاسترداد والتأمين والصدّ، يُروى هنا كما حدث: من لحظة الانقطاع إلى لحظة العودة.</p>
         <span class="slogan">حمايتك الرقمية… رسالتك تستمر</span>
       </div>
@@ -386,11 +513,14 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
   </div>
 </header>
 
+<!-- ======= SIGNAL TICKER ======= -->
+<div class="ticker" aria-hidden="true"><div class="ticker-in"><span>عادت الإشارة</span><b>✦</b><span>صفر اختراقات</span><b>✦</b><span><span class="num">85.9%</span> نسبة الإنجاز</span><b>✦</b><span><span class="num">166</span> تدخلاً تقنياً</span><b>✦</b><span><span class="num">78</span> حالة</span><b>✦</b><span><span class="num">67</span> مستفيداً وجهة</span><b>✦</b><span>عادت الإشارة</span><b>✦</b><span>صفر اختراقات</span><b>✦</b><span><span class="num">85.9%</span> نسبة الإنجاز</span><b>✦</b><span><span class="num">166</span> تدخلاً تقنياً</span><b>✦</b><span><span class="num">78</span> حالة</span><b>✦</b><span><span class="num">67</span> مستفيداً وجهة</span><b>✦</b></div></div>
+
 <main>
 <!-- ======= STORIES ======= -->
 <section id="stories">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head rv" data-ghost="العودة">
       <div class="no">أولاً · الرحلة</div>
       <h2>ستة ملفات.. ست لحظات عودة</h2>
       <p>قصص حقيقية من عمل المختبر خلال عام 2026، تُعرَّف بالنوع والتاريخ فقط حفاظاً على سرية أصحابها. افتح أي ملف لتعيش مراحله الثلاث: لحظة الانقطاع، ثم مسار التدخل التقني، ثم لحظة العودة والأثر.</p>
@@ -524,7 +654,7 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 <!-- ======= TIMELINE ======= -->
 <section id="timeline">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head rv" data-ghost="الفصول">
       <div class="no">ثانياً · فصول العام</div>
       <h2>رحلة العام فصلاً بعد فصل</h2>
       <p>من الحصانة السيبرانية في مطلع العام إلى التوثيق والأتمتة المؤسسية في ختامه — تتطابق أرقام الفصول مع إجمالي العام: <span class="num">78</span> حالة و<span class="num">166</span> تدخلاً.</p>
@@ -593,7 +723,7 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 <!-- ======= OBSERVATORY ======= -->
 <section id="observatory">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head rv" data-ghost="المرصد">
       <div class="no">ثالثاً · مرصد الاستجابة</div>
       <h2>أين وقع العمل؟ وبأي حجم؟</h2>
       <p><span class="num">109</span> خدمات فنية عبر <span class="num">12</span> مساراً — تُعرض هنا الأرقام الدقيقة المعلنة فقط، وتُذكر بقية المسارات بالاسم دون أعداد.</p>
@@ -677,7 +807,7 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 <!-- ======= SERVICES ======= -->
 <section id="services">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head rv" data-ghost="الخدمات">
       <div class="no">رابعاً · خدمات المختبر</div>
       <h2>ثلاث خدمات رئيسية.. وسجلّ كامل</h2>
       <p>من فحص الجهاز المشتبه به إلى الاستجابة العاجلة لحظة الأزمة — منظومة واحدة تحمي الصحفي وهاتفه وحساباته ومصادره.</p>
@@ -724,7 +854,7 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 <!-- ======= TESTIMONIALS ======= -->
 <section id="voices">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head rv" data-ghost="الشهادات">
       <div class="no">خامساً · شهادات القيادة</div>
       <h2>ماذا يقول من يقود هذا العمل؟</h2>
     </div>
@@ -748,7 +878,7 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 <!-- ======= ARCHIVE ======= -->
 <section id="archive">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head rv" data-ghost="الأرشيف">
       <div class="no">سادساً · الأرشيف السنوي</div>
       <h2>أرشيف يتجدد.. عاماً بعد عام</h2>
       <p>كل عام يُوثَّق فيه الأثر وتتحول كل حالة معالجة إلى قصة نجاح — لتبقى الحماية مستدامة والجاهزية متصاعدة.</p>
@@ -774,7 +904,12 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 
 <footer>
   <div class="wrap">
-    <div class="f-slogan">حمايتك الرقمية… رسالتك تستمر</div>
+    <div class="f-logos">
+      <span class="f-logo"><img src="assets/logo-mark.png" alt="شعار مختبر السلامة الرقمية"></span>
+      <span class="f-within">ضمن</span>
+      <span class="f-logo"><img src="assets/sada-logo.png" alt="شعار المنظمة الوطنية للإعلاميين «صدى»"></span>
+    </div>
+    <div class="f-slogan"><span class="w" style="--wd:.05s;--wr:-4deg">حمايتك</span> <span class="w" style="--wd:.15s;--wr:3deg">الرقمية…</span> <span class="w" style="--wd:.25s;--wr:-2deg">رسالتك</span> <span class="w" style="--wd:.35s;--wr:4deg">تستمر</span></div>
     <p>مختبر السلامة الرقمية — خط الدفاع الأول لحماية الصحافة اليمنية، ضمن المنظمة الوطنية للإعلاميين «صدى». أُطلق من مأرب في 3 مايو 2026، ويوثّق هذا الإصدار عمله من يناير إلى نوفمبر 2026.</p>
     <div class="f-meta">بوابة قصص النجاح السنوية · إصدار <span class="num">2026</span> · مأرب</div>
   </div>
@@ -783,6 +918,40 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
 <script>
 (function(){
   "use strict";
+
+  /* ---------- v2 SFX engine (licensed Mixkit + Freesound CC0, local files only) ---------- */
+  var SFX_FILES={
+    'seal-thud':'assets/sfx/seal-thud.mp3','seal-crack':'assets/sfx/seal-crack.mp3',
+    'reveal-riser':'assets/sfx/reveal-riser.mp3','reveal-impact':'assets/sfx/reveal-impact.mp3',
+    'file-whoosh':'assets/sfx/file-whoosh.mp3','file-papers':'assets/sfx/file-papers.mp3',
+    'data-chatter':'assets/sfx/data-chatter.mp3','lock':'assets/sfx/lock.mp3',
+    'shield-chime':'assets/sfx/shield-chime.mp3','stamp-click':'assets/sfx/stamp-click.mp3',
+    'stamp-real':'assets/sfx/stamp-real.mp3','dawn-bell':'assets/sfx/dawn-bell.mp3'};
+  var SFX={}, soundOn=true, sfxReady=false, interacted=false;
+  try{soundOn=localStorage.getItem('dslab-sound')!=='off';}catch(e){}
+  function initSfx(){
+    if(sfxReady)return; sfxReady=true;
+    for(var k in SFX_FILES){var a=new Audio(SFX_FILES[k]);a.preload='auto';SFX[k]=a;}
+  }
+  initSfx(); /* preload on page load (loading is not playback): by the time the visitor breaks the seal, every file is buffered and play() never aborts a preload */
+  function playSfx(name,opt){
+    if(!soundOn||!sfxReady||!SFX[name])return;
+    opt=opt||{};
+    var a=SFX[name], delay=opt.delay||0, vol=(opt.vol==null?0.7:opt.vol);
+    setTimeout(function(){try{a.currentTime=0;a.volume=vol;a.play().catch(function(){});}catch(e){}},delay);
+  }
+  var sndBtn=document.getElementById('sndBtn');
+  function paintSnd(){
+    sndBtn.textContent=soundOn?'الصوت: يعمل':'الصوت: مكتوم';
+    sndBtn.setAttribute('aria-pressed',soundOn?'true':'false');
+  }
+  sndBtn.addEventListener('click',function(){
+    soundOn=!soundOn; paintSnd();
+    try{localStorage.setItem('dslab-sound',soundOn?'on':'off');}catch(e){}
+    if(soundOn){interacted=true;initSfx();playSfx('stamp-click',{vol:.5});}
+  });
+  paintSnd();
+
   var cover=document.getElementById('cover'), seal=document.getElementById('seal'),
       hero=document.getElementById('hero'), opened=false;
 
@@ -808,6 +977,10 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
                   'translate(54px,44px) rotate(90deg)','translate(-48px,52px) rotate(-160deg)'];
   function openPortal(){
     if(opened)return; opened=true;
+    interacted=true; initSfx();
+    playSfx('seal-thud');
+    playSfx('seal-crack',{delay:40,vol:.9});
+    playSfx('reveal-riser',{delay:300,vol:.5});
     seal.classList.add('cracking');
     setTimeout(function(){
       seal.classList.add('broken');
@@ -815,9 +988,12 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
     },380);
     setTimeout(function(){
       cover.classList.add('lift');
+      document.body.classList.add('portal-open');
+      playSfx('reveal-impact',{vol:.8});
       window.scrollTo(0,0);
       hero.classList.add('live');
       runCounters(hero);
+      playSfx('shield-chime',{delay:1900,vol:.7});
     },760);
     setTimeout(function(){cover.style.display='none';},1560);
   }
@@ -834,17 +1010,30 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
         b.querySelector('.open-hint').lastChild.textContent='افتح الملف';});
       if(!wasOpen){
         target.classList.add('show');
+        playSfx('file-whoosh');
+        playSfx('file-papers',{delay:60,vol:.5});
+        playSfx('data-chatter',{delay:250,vol:.35});
         btn.classList.add('open');btn.setAttribute('aria-expanded','true');
         btn.querySelector('.open-hint').lastChild.textContent='أغلق الملف';
         setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'nearest'});},80);
-      }
+      } else { playSfx('lock'); }
     });
   });
 
   /* reveal + bars */
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        if(interacted&&en.target.classList.contains('chapter')){
+          playSfx('stamp-click',{vol:.4});
+          playSfx('stamp-click',{delay:300,vol:.4});
+          playSfx('stamp-click',{delay:600,vol:.4});
+          playSfx('stamp-real',{delay:900,vol:.5});
+        }
+        if(interacted&&en.target.hasAttribute('data-bars'))playSfx('stamp-click',{vol:.45});
+        io.unobserve(en.target);
+      }
     });
   },{threshold:.16});
   document.querySelectorAll('.rv,[data-bars]').forEach(function(el){io.observe(el);});
@@ -864,12 +1053,43 @@ footer .f-meta{margin-top:16px;color:#D8DEEA;font-size:.96rem}
   window.addEventListener('resize',tlUpdate);
   tlUpdate();
 
+  /* HUD: scroll progress + current section */
+  var progress=document.getElementById('progress'), hSec=document.getElementById('hSec');
+  var secNames=[['hero','البوابة'],['stories','الملفات الست'],['timeline','فصول العام'],
+    ['observatory','مرصد الاستجابة'],['services','الخدمات'],['voices','شهادات القيادة'],['archive','الأرشيف السنوي']];
+  function hudUpdate(){
+    var h=document.documentElement, max=h.scrollHeight-window.innerHeight;
+    progress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    var cur='البوابة';
+    for(var i=0;i<secNames.length;i++){
+      var s=document.getElementById(secNames[i][0]);
+      if(s&&s.getBoundingClientRect().top<window.innerHeight*0.4)cur=secNames[i][1];
+    }
+    if(hSec.textContent!==cur)hSec.textContent=cur;
+  }
+  window.addEventListener('scroll',function(){requestAnimationFrame(hudUpdate);},{passive:true});
+  hudUpdate();
+
+  /* dawn ending: warm resolving chime once, after a 0.5s breath — never cut mid-action */
+  var footerEl=document.querySelector('footer'), dawnDone=false;
+  var fio=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        footerEl.classList.add('inview');
+        if(!dawnDone){dawnDone=true;playSfx('dawn-bell',{delay:500,vol:.8});}
+        fio.disconnect();
+      }
+    });
+  },{threshold:.25});
+  fio.observe(footerEl);
+
   /* archive tabs */
   var tabBtns=document.querySelectorAll('.tab-btn');
   tabBtns.forEach(function(btn){
     btn.addEventListener('click',function(){
       tabBtns.forEach(function(b){b.setAttribute('aria-selected','false');});
       btn.setAttribute('aria-selected','true');
+      playSfx('stamp-click',{vol:.5});
       document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('show');});
       document.getElementById(btn.getAttribute('data-tab')).classList.add('show');
     });
